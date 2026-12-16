@@ -1,5 +1,22 @@
 # Changelog
 
+## [2.2.2](https://github.com/fidlabs/fpv-indexer/compare/v2.2.1...v2.2.2) (2026-12-16)
+
+
+### Bug Fixes
+
+* **api:** correctly calculate min lot in Q params endpoint ([#72](https://github.com/fidlabs/fpv-indexer/issues/72)) ([20ab300](https://github.com/fidlabs/fpv-indexer/commit/20ab3009db87b3e49e96ede61417790b42b802db))
+
+
+### Maintenance
+
+* **deps-dev:** bump terser from 5.49.2 to 5.51.4 ([#66](https://github.com/fidlabs/fpv-indexer/issues/66)) ([7bfec6b](https://github.com/fidlabs/fpv-indexer/commit/7bfec6beefc280370884217c997c7c4315c0ede7))
+* **deps:** bump cross-spawn from 7.0.6 to 7.1.2 ([#68](https://github.com/fidlabs/fpv-indexer/issues/68)) ([b22bb7b](https://github.com/fidlabs/fpv-indexer/commit/b22bb7b248f5ca57f47ed74e409c9f0b3b6b0162))
+* **deps:** bump lodash-es and prisma-kysely ([#71](https://github.com/fidlabs/fpv-indexer/issues/71)) ([5228901](https://github.com/fidlabs/fpv-indexer/commit/522890132c391643f07c72791ad33ba3454fbdac))
+* **deps:** bump minimatch, @nestjs/cli and typescript-eslint ([#65](https://github.com/fidlabs/fpv-indexer/issues/65)) ([2b640eb](https://github.com/fidlabs/fpv-indexer/commit/2b640ebede4773c0e7acc6c2cf04edbafcc1113f))
+* **deps:** bump semver from 7.8.5 to 7.8.6 ([#70](https://github.com/fidlabs/fpv-indexer/issues/70)) ([349947a](https://github.com/fidlabs/fpv-indexer/commit/349947a57b0474f852b28089f35124aeb09fe0a0))
+* **deps:** bump ws and viem ([#67](https://github.com/fidlabs/fpv-indexer/issues/67)) ([0dc1820](https://github.com/fidlabs/fpv-indexer/commit/0dc182048e3f73f5971da0a0ddfcd8ded0074d97))
+
 ## [2.2.1](https://github.com/fidlabs/fpv-indexer/compare/v2.2.0...v2.2.1) (2026-11-20)
 
 
