@@ -142,14 +142,23 @@ export const quarterParameters = z.object({
       quarter.`,
     example: ['0x23b1e018f08bb982348b15a86ee926eebf7f4daa'],
   }),
+  previousQuarterAuctionClaimsCount: z
+    .number()
+    .int()
+    .nonnegative()
+    .meta({
+      description: `Number of auction claims in previous quarter. Used in
+        calculating "minLotAttoUsd".`,
+      example: 12,
+    }),
   previousQuarterPricePeriodsCount: z
     .number()
     .int()
-    .min(0)
+    .nonnegative()
     .meta({
-      description: `Number of qualified pricing periods in previous quarter. 
-        Used in calculating "minLotAttoUsd".`,
-      example: 12,
+      description: `Number of auction claims that qualified as pricing periods
+        in previous quarter.`,
+      example: 2,
     }),
   previousQuarterBoundVolumeAttoUsd: uint.meta({
     description: `Total volume posted by Orchestrators in previous quarter. 
