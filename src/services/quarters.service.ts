@@ -125,15 +125,45 @@ export class QuartersService {
       2,
     );
 
+    // Previous Q auction claims count (for min lot calculation)
+    const previousQuarterAuctionClaimsCountResult = await db
+      .selectFrom('filecoin_pay_fee_auction')
+      .select((eb) => {
+        return eb
+          .case()
+          .when(eb.val(quarterNumInt), '=', eb.val(1))
+          .then(0)
+          .else(eb.fn.countAll())
+          .end()
+          .as('count');
+      })
+      .where((eb) => {
+        return eb(
+          epochToQuarterNumber({
+            epoch: eb.ref('auctioned_at_epoch'),
+            activationEpoch: eb.val(activationEpoch),
+            epochsPerQuarter: eb.val(epochsPerQuarter),
+          }),
+          '=',
+          quarterNumInt - 1,
+        );
+      })
+      .executeTakeFirstOrThrow();
+    const previousQuarterAuctionClaimsCount = parseInt(
+      previousQuarterAuctionClaimsCountResult.count.toString(),
+      10,
+    );
+
+    // Previous Q pricing periods count
     const previousQuarterPricePeriodsCountResult = await db
       .selectFrom('qualified_price_periods_mv')
       .select((eb) => eb.fn.countAll().as('count'))
       .where('quarter_num', '=', quarterNumInt - 1)
-      .executeTakeFirst();
-    const previousQuarterPricePeriodsCount =
-      previousQuarterPricePeriodsCountResult
-        ? parseInt(previousQuarterPricePeriodsCountResult.count.toString(), 10)
-        : 0;
+      .executeTakeFirstOrThrow();
+    const previousQuarterPricePeriodsCount = parseInt(
+      previousQuarterPricePeriodsCountResult.count.toString(),
+      10,
+    );
 
     // Parameters
     const quarterParameters = await db
@@ -388,9 +418,9 @@ export class QuartersService {
 
     // MIN_LOT
     const unboundMinLotAttoUsd =
-      minLotAlphaDenominator !== 0n && previousQuarterPricePeriodsCount !== 0
+      minLotAlphaDenominator !== 0n && previousQuarterAuctionClaimsCount !== 0
         ? (minLotAlphaNumerator * previousQuarterBoundVolumeAttoUsd) /
-          (minLotAlphaDenominator * BigInt(previousQuarterPricePeriodsCount))
+          (minLotAlphaDenominator * BigInt(previousQuarterAuctionClaimsCount))
         : 0n;
     const minLotAttoUsd =
       unboundMinLotAttoUsd >= minLotFloorAttoUsd
@@ -426,6 +456,7 @@ export class QuartersService {
     return {
       previousQuarterBoundVolumeAttoUsd,
       previousQuarterBoundVolumeUsd,
+      previousQuarterAuctionClaimsCount,
       previousQuarterPricePeriodsCount,
       minLotFloorAttoUsd,
       minLotFloorUsd,
