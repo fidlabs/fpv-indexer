@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.2.3](https://github.com/fidlabs/fpv-indexer/compare/v2.2.2...v2.2.3) (2026-12-18)
+
+
+### CI
+
+* upgrade Node.js to 26 ([#75](https://github.com/fidlabs/fpv-indexer/issues/75)) ([dcec864](https://github.com/fidlabs/fpv-indexer/commit/dcec86415c31438154146453d3b031dcf663ba2c))
+* use pull_request trigger for PR title lint ([#73](https://github.com/fidlabs/fpv-indexer/issues/73)) ([d696afd](https://github.com/fidlabs/fpv-indexer/commit/d696afdd42fbda05df98ff55de32ff3bf93ce207))
+
 ## [2.2.2](https://github.com/fidlabs/fpv-indexer/compare/v2.2.1...v2.2.2) (2026-12-16)
 
 
