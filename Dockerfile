@@ -1,4 +1,6 @@
-FROM node:24-alpine AS base
+ARG NODE_VERSION=26.15.1-alpine
+
+FROM node:${NODE_VERSION} AS base
 
 RUN apk update \
   && apk upgrade --no-cache \
