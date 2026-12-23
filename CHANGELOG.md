@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.4](https://github.com/fidlabs/fpv-indexer/compare/v2.2.3...v2.2.4) (2026-12-23)
+
+
+### CI
+
+* trigger builds and PR deploys in infra-app-deployments ([#77](https://github.com/fidlabs/fpv-indexer/issues/77)) ([f1e16fb](https://github.com/fidlabs/fpv-indexer/commit/f1e16fb56db54513b2ee8f2864f21e27fe30b951))
+
 ## [2.2.3](https://github.com/fidlabs/fpv-indexer/compare/v2.2.2...v2.2.3) (2026-12-18)
 
 
