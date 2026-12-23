@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.2.5](https://github.com/fidlabs/fpv-indexer/compare/v2.2.4...v2.2.5) (2026-12-23)
+
+
+### Maintenance
+
+* **deps:** bump axios from 1.20.0 to 1.23.0 ([#79](https://github.com/fidlabs/fpv-indexer/issues/79)) ([4d17a23](https://github.com/fidlabs/fpv-indexer/commit/4d17a230fc3cf918b2271a905650e32cd077866c))
+* **deps:** bump es-toolkit, @nestjs/config and @nestjs/swagger ([#76](https://github.com/fidlabs/fpv-indexer/issues/76)) ([77725f3](https://github.com/fidlabs/fpv-indexer/commit/77725f34f275b3bd33bcc6fe2e5ff4dd30295981))
+
 ## [2.2.4](https://github.com/fidlabs/fpv-indexer/compare/v2.2.3...v2.2.4) (2026-12-23)
 
 
