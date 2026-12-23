@@ -1,0 +1,70 @@
+name: Deploy PR to staging
+run-name: "Deploy PR #${{ inputs.pr }} to staging by ${{ github.actor }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: "Pull request number"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  request-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      # Sends the head commit seen now: if the PR gets new commits before the build
+      # starts, infra-app-deployments refuses the request
+      - name: Resolve pull request
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ inputs.pr }}
+        run: |
+          if [[ ! "$PR" =~ ^[1-9][0-9]*$ ]]; then
+            echo "::error::Expected a pull request number, got: $PR"
+            exit 1
+          fi
+          read -r state head_repo sha < <(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" \
+            --jq '[.state, (.head.repo.full_name // "deleted"), .head.sha] | @tsv')
+          if [ "$state" != open ]; then
+            echo "::error::#$PR is $state, not open"
+            exit 1
+          fi
+          if [ "$head_repo" != "$GITHUB_REPOSITORY" ]; then
+            echo "::error::#$PR comes from $head_repo; pull requests from forks are not deployed"
+            exit 1
+          fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
+      - name: Generate token for infra-app-deployments
+        id: deploy-token
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: infra-app-deployments
+          permission-contents: write
+
+      - name: Request deploy in infra-app-deployments
+        env:
+          GH_TOKEN: ${{ steps.deploy-token.outputs.token }}
+          PR: ${{ inputs.pr }}
+          SHA: ${{ steps.pr.outputs.sha }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY_OWNER/infra-app-deployments/dispatches" \
+            -f event_type=app-pr-deploy \
+            -f "client_payload[app]=fpv-indexer" \
+            -f "client_payload[pr]=$PR" \
+            -f "client_payload[sha]=$SHA" \
+            -f "client_payload[requested_by]=$ACTOR"
+          {
+            echo "Requested staging deploy of #$PR at $SHA."
+            echo "Follow it in https://github.com/$GITHUB_REPOSITORY_OWNER/infra-app-deployments/actions/workflows/deploy-pr.yml"
+          } >> "$GITHUB_STEP_SUMMARY"
